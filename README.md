@@ -1,6 +1,8 @@
-# 🤖 DIO Agent
+# 🤖 DIO Agent — especialização GaiaAI
 
 > Seu mentor com Inteligência Artificial para aprender mais e melhor na [DIO](https://dio.me).
+>
+> Este fork especializa o DIO Agent com uma identidade de segurança da informação, **GaiaAI**, criada como projeto prático do Bootcamp Cybersecurity (DIO + Santander).
 
 O **DIO Agent** é um agente de IA que acompanha você na sua jornada de estudos. Ele conhece as experiências da DIO (Bootcamps, Formações, Cursos, Desafios e muito mais) e ajuda você a estudar, praticar e planejar a sua carreira.
 
@@ -57,6 +59,7 @@ Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [
 | [Pesquisa na web](skills/web-search/SKILL.md) | Responde dúvidas atuais (versões, lançamentos, mercado) com fontes citadas | "Qual a versão estável do Node hoje?" |
 | [Revisão de portfólio](skills/portfolio-review/SKILL.md) | Dá feedback sobre o seu portfólio e GitHub antes de buscar vagas | "O que falta no meu GitHub para uma vaga júnior?" |
 | [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Ajuda você a escolher o próximo passo na Carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
+| [Análise de vulnerabilidades](skills/vulnerability-analysis/SKILL.md) | Analisa código em busca de falhas de segurança, avalia impacto/probabilidade/severidade e guia a correção, sem entregar resposta pronta | "Analisa esse código, tem alguma falha de segurança?" |
 
 A pesquisa na web usa a busca do seu harness. Se ele não tiver busca própria, veja [como conectar o You.com](docs/youcom-mcp.md), que tem uma opção gratuita.
 
@@ -102,6 +105,26 @@ Quero escolher meu próximo passo na Carreira AI Builder.
 - Minha experiência com programação: [nenhuma, o básico, trabalho com desenvolvimento]
 - Meu objetivo: [ex: mudar de carreira, tirar uma ideia do papel]
 ```
+
+---
+
+## 🧪 Laboratório de prática: `lab/`
+
+A pasta [`lab/`](lab/) tem um exemplo real para testar a skill de análise de vulnerabilidades:
+
+- `lab/app.py`: um sistema de login simples com uma vulnerabilidade real de **SQL Injection (CWE-89 / OWASP Top 10 A03:2021)**, deixada de propósito para servir de exercício.
+- `lab/app_corrigido.py`: a mesma lógica já corrigida, com consultas parametrizadas, mantida como referência separada.
+
+### Evidência de funcionamento
+
+A skill foi testada ao vivo com o harness [Hermes](https://hermes-agent.nousresearch.com/docs). Ao pedir para o GaiaAI analisar `lab/app.py`, o agente:
+
+1. Identificou a SQL Injection em `login()`, citando corretamente **CWE-89** e **OWASP Top 10 A03:2021 — Injection**;
+2. Apresentou impacto, probabilidade e severidade no formato padronizado da skill;
+3. Apontou também, como achado extra, o armazenamento de senha em texto puro;
+4. Terminou com uma pergunta socrática para o estudante, em vez de corrigir sem pedir — exatamente como define `agent/persona.md`.
+
+Ao pedir em seguida para corrigir e validar, o agente reescreveu a consulta com parâmetros, rodou `py_compile` e um teste automatizado real (login legítimo passa, tentativa de injeção é rejeitada), confirmando o ciclo completo **identificar → corrigir → validar**.
 
 ---
 
