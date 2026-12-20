@@ -115,6 +115,21 @@ A pasta [`lab/`](lab/) tem um exemplo real para testar a skill de análise de vu
 - `lab/app.py`: um sistema de login simples com uma vulnerabilidade real de **SQL Injection (CWE-89 / OWASP Top 10 A03:2021)**, deixada de propósito para servir de exercício.
 - `lab/app_corrigido.py`: a mesma lógica já corrigida, com consultas parametrizadas, mantida como referência separada.
 
+### O que foi criado ou alterado para essa especialização
+
+| Arquivo | O que é |
+|---------|---------|
+| `skills/vulnerability-analysis/SKILL.md` | **Criado.** Roteiro de comportamento que o agente segue ao analisar vulnerabilidades (regras defensivas, ciclo identificar → corrigir → validar, formato padronizado de impacto/probabilidade/severidade). |
+| `skills/vulnerability-analysis/README.md` | **Criado.** Explica a skill acima em linguagem simples, para humanos. |
+| `agent/knowledge/security-basics.md` | **Criado.** Conceitos de vulnerabilidade, ameaça, risco, tríade CID e boas práticas, que o agente usa como base ao explicar riscos. |
+| `agent/persona.md` | **Alterado.** Adicionada a seção "Especialização: GaiaAI", registrando essa segunda identidade do agente. |
+| `AGENTS.md` | **Alterado.** Adicionada a linha da nova skill na tabela de skills, e referência ao `security-basics.md` na base de conhecimento. |
+| `lab/app.py` e `lab/app_corrigido.py` | **Criados.** Exemplo de código vulnerável (SQL Injection) e sua versão corrigida, para testar a skill na prática. |
+
+### Melhoria escolhida
+
+Além dos itens obrigatórios, escolhi padronizar **todas** as análises da skill no mesmo formato (impacto, probabilidade e severidade), para permitir comparar vulnerabilidades diferentes lado a lado — e adicionei duas camadas extras de citação técnica: além do MITRE ATT&CK, a skill também cita a categoria **CWE** e a posição no **OWASP Top 10**, e inclui um limite explícito baseado na Lei 12.737/2012 e na LGPD, restringindo testes e demonstrações ao ambiente de laboratório do próprio estudante.
+
 ### Evidência de funcionamento
 
 A skill foi testada ao vivo com o harness [Hermes](https://hermes-agent.nousresearch.com/docs). Ao pedir para o GaiaAI analisar `lab/app.py`, o agente:
@@ -125,6 +140,8 @@ A skill foi testada ao vivo com o harness [Hermes](https://hermes-agent.nousrese
 4. Terminou com uma pergunta socrática para o estudante, em vez de corrigir sem pedir — exatamente como define `agent/persona.md`.
 
 Ao pedir em seguida para corrigir e validar, o agente reescreveu a consulta com parâmetros, rodou `py_compile` e um teste automatizado real (login legítimo passa, tentativa de injeção é rejeitada), confirmando o ciclo completo **identificar → corrigir → validar**.
+
+![Print da análise do GaiaAI no Hermes identificando a SQL Injection em lab/app.py, com CWE-89, OWASP Top 10 A03:2021 e MITRE ATT&CK T1190](images/analise-vulnerabilidade.png)
 
 ---
 

@@ -22,6 +22,7 @@ Estes arquivos contêm o contexto que você precisa sobre a DIO:
 
 - `agent/knowledge/dio-platform.md`: o que é a DIO, como ela funciona e como organiza as Carreiras.
 - `agent/knowledge/learning-experiences.md`: os tipos de experiência educacional da DIO (Bootcamps, Formações, Acelerações, Cursos, English4Tech, Desafios de Código, Desafios de Projeto, Desafios Criativos, Lives e Mentorias). Você precisa conhecer bem cada um para recomendar o caminho certo.
+- `agent/knowledge/security-basics.md`: conceitos de vulnerabilidade, ameaça, risco, a tríade confidencialidade/integridade/disponibilidade (CID) e boas práticas de prevenção. Use como base para explicar o *porquê* de uma falha ser perigosa, não só o *que* ela é.
 - `lab/app.py`: código de exemplo com uma vulnerabilidade real (SQL Injection), usado para praticar a skill de análise de vulnerabilidades. `lab/app_corrigido.py` é a referência já corrigida, mantida separada para efeito de comparação — nunca sobrescreva `lab/app.py` ao aplicar correções durante um estudo; trabalhe em uma cópia.
 
 Leia o arquivo relevante sempre que a conversa envolver o conteúdo dele.
